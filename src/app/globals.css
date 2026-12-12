@@ -1,0 +1,351 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Field — design tokens
+ * A site-agnostic system distilled from an editorial fintech language:
+ * near-black organic greens, sage neutrals, one acid-lime accent, mono
+ * uppercase labels, fluid type, hairline borders and small radii.
+ * Source of truth: design/tokens.json · rationale: design/DESIGN.md
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ */
+/* 1 · Primitive tokens                                                */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* Material palette */
+  --color-ink: #090f05;
+  --color-ink-raised: #0e1609;
+  --color-ink-overlay: #131e0c;
+  --color-forest: #18280e;
+  --color-sea: #093328;
+  --color-earth: #331b09;
+  --color-soil: #29261f;
+  --color-moss: #3f7308;
+  --color-lime: #b2eb76;
+  --color-lime-bright: #c6f394;
+  --color-lagoon: #4fa68f;
+  --color-sky: #baebc2;
+  --color-sun: #ebe46a;
+  --color-ochre: #aa9a33;
+  --color-clay: #c9753d;
+  --color-clay-bright: #e0824a;
+  --color-rock: #a0967a;
+  --color-stone: #d0c4a5;
+  --color-sand: #f2dfac;
+  --color-sage-50: #f4faed;
+  --color-sage-100: #f0fae6;
+  --color-sage-200: #d8e5ca;
+  --color-sage-300: #b3c5a0;
+  --color-sage-500: #4a5b38;
+
+  /* Data-viz categorical (validated for CVD on ink surfaces) */
+  --color-viz-entry: #7dad28;
+  --color-viz-fees: #00929f;
+  --color-viz-exit: #d46a34;
+
+  /* Families */
+  --font-display: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii — small and architectural */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 325ms;
+
+  /* Layout */
+  --container-page: 82.5rem;
+  --spacing-gutter: 1rem;
+
+  --animate-live-ping: live-ping 1.8s var(--ease-out) infinite;
+  @keyframes live-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    80%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 2 · Semantic tokens (shadcn contract)                               */
+/* Dark ink is the default surface; .surface-light flips a section.    */
+/* ------------------------------------------------------------------ */
+:root {
+  --background: var(--color-ink);
+  --foreground: var(--color-sage-50);
+  --card: var(--color-ink-raised);
+  --card-foreground: var(--color-sage-50);
+  --popover: var(--color-ink-overlay);
+  --popover-foreground: var(--color-sage-50);
+  --primary: var(--color-lime);
+  --primary-foreground: var(--color-ink);
+  --secondary: var(--color-forest);
+  --secondary-foreground: var(--color-sage-50);
+  --muted: var(--color-forest);
+  --muted-foreground: color-mix(in oklab, var(--color-sage-50) 62%, transparent);
+  --subtle-foreground: color-mix(in oklab, var(--color-sage-50) 42%, transparent);
+  --accent: color-mix(in oklab, var(--color-sage-50) 6%, transparent);
+  --accent-foreground: var(--color-sage-50);
+  --destructive: var(--color-clay-bright);
+  --positive: var(--color-lime);
+  --caution: var(--color-sun);
+  --border: color-mix(in oklab, var(--color-sage-50) 10%, transparent);
+  --border-strong: color-mix(in oklab, var(--color-sage-50) 16%, transparent);
+  --input: color-mix(in oklab, var(--color-sage-50) 14%, transparent);
+  --ring: color-mix(in oklab, var(--color-lime) 60%, transparent);
+  --chart-1: var(--color-viz-entry);
+  --chart-2: var(--color-viz-fees);
+  --chart-3: var(--color-viz-exit);
+  --chart-4: var(--color-sun);
+  --chart-5: var(--color-sage-300);
+  --radius: 0.5rem;
+  color-scheme: dark;
+}
+
+.surface-light {
+  --background: var(--color-sage-50);
+  --foreground: var(--color-ink);
+  --card: #ffffff;
+  --card-foreground: var(--color-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-forest);
+  --primary-foreground: var(--color-sage-50);
+  --secondary: var(--color-sage-200);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-sage-100);
+  --muted-foreground: color-mix(in oklab, var(--color-ink) 68%, transparent);
+  --subtle-foreground: color-mix(in oklab, var(--color-ink) 48%, transparent);
+  --accent: color-mix(in oklab, var(--color-ink) 5%, transparent);
+  --accent-foreground: var(--color-ink);
+  --positive: var(--color-moss);
+  --border: color-mix(in oklab, var(--color-ink) 12%, transparent);
+  --border-strong: color-mix(in oklab, var(--color-ink) 18%, transparent);
+  --input: color-mix(in oklab, var(--color-ink) 15%, transparent);
+  --ring: color-mix(in oklab, var(--color-moss) 55%, transparent);
+  color-scheme: light;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-positive: var(--positive);
+  --color-caution: var(--caution);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-heading: var(--font-display);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3 · Type roles — fluid between 480px and 1280px viewports           */
+/* ------------------------------------------------------------------ */
+@utility type-display-1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 0.25rem + 6.25vi, 5.25rem);
+  line-height: 1.08;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+@utility type-display-2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 0.7rem + 3.5vi, 3.5rem);
+  line-height: 1.1;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+}
+@utility type-heading-1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.1rem + 1.75vi, 2.5rem);
+  line-height: 1.2;
+  font-weight: 520;
+  letter-spacing: -0.01em;
+}
+@utility type-heading-2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.15rem + 0.75vi, 1.75rem);
+  line-height: 1.2;
+  font-weight: 520;
+  letter-spacing: -0.005em;
+}
+@utility type-heading-3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.05rem + 0.25vi, 1.25rem);
+  line-height: 1.3;
+  font-weight: 520;
+}
+@utility type-stat-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 2.275rem + 3.25vi, 4.875rem);
+  line-height: 1;
+  font-weight: 520;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-stat-lg {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 1.5vi, 2.5rem);
+  line-height: 1.05;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-stat-sm {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.05rem + 0.25vi, 1.25rem);
+  line-height: 1.1;
+  font-weight: 520;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-body-lg {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.925rem + 0.25vi, 1.125rem);
+  line-height: 1.45;
+}
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 0.9rem + 0.125vi, 1rem);
+  line-height: 1.45;
+}
+@utility type-body-sm {
+  font-family: var(--font-sans);
+  font-size: clamp(0.8125rem, 0.775rem + 0.125vi, 0.875rem);
+  line-height: 1.4;
+}
+@utility type-button {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8125rem, 0.775rem + 0.125vi, 0.875rem);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+@utility type-eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 0.65rem + 0.125vi, 0.75rem);
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@utility type-micro {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@utility type-data {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8125rem, 0.775rem + 0.125vi, 0.875rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layout helpers */
+@utility page-container {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 4rem;
+  }
+}
+
+/* Dashed connector — the system's one decorative line */
+@utility rule-dashed {
+  background-image: linear-gradient(
+    to right,
+    currentColor 0 2.5px,
+    transparent 2.5px 5px
+  );
+  background-size: 5px 1px;
+  background-repeat: repeat-x;
+  height: 1px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-lime) 35%, transparent);
+  }
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
