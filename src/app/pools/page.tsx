@@ -1,6 +1,6 @@
 import { PoolList } from "@/components/site/pool-list"
 
-export const metadata = { title: "New Solana pools · Round-Trip Cost" }
+export const metadata = { title: "New Solana pools" }
 
 export default function Pools() {
   return <main className="page-container flex-1 py-14">

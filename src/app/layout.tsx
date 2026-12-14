@@ -21,7 +21,11 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Round-Trip Cost — Solana pre-trade check",
+  applicationName: "Outturn",
+  title: {
+    default: "Outturn — Liquidity intelligence for Solana’s long-tail markets",
+    template: "%s · Outturn",
+  },
   description:
     "Stress-test exits for long-tail Solana tokens. Estimate trading costs and size a position using CoinGecko pool reserves and recent trades.",
 }

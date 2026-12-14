@@ -12,7 +12,7 @@
 
 ## Project name and one-line pitch
 
-Round-Trip Cost helps Solana traders size a trade before buying by showing what it could cost to get out if half the liquidity disappears.
+Outturn helps Solana traders size a trade before buying by showing what it could cost to get out if half the liquidity disappears.
 
 ## What role does CoinGecko API play in your project?
 
@@ -34,7 +34,7 @@ Try the same $1,000 position in a familiar market and a newly indexed thin pool.
 
 What if half the liquidity disappears before you sell?
 
-I built Round-Trip Cost for long-tail Solana tokens. Pick a mint, compare three exits and see what trade size fits your cost budget. Powered by CoinGecko on-chain data.
+I built Outturn for long-tail Solana tokens. Pick a mint, compare three exits and see what trade size fits your cost budget. Powered by CoinGecko on-chain data.
 
 [App link]
 
@@ -42,7 +42,7 @@ I built Round-Trip Cost for long-tail Solana tokens. Pick a mint, compare three 
 
 | Time | Screen and narration |
 | --- | --- |
-| 0:00–0:20 | Open the calculator from the homepage and start on WIF. “I’m checking a $1,000 position. Even if the token price stays flat, what will I get back after two swaps?” |
+| 0:00–0:20 | Open Outturn’s Round-Trip Cost calculator from the homepage and start on WIF. “I’m checking a $1,000 position. Even if the token price stays flat, what will I get back after two swaps?” |
 | 0:20–0:45 | Keep the amount and 5% budget fixed. Open Find new thin pools and select a mint. “CoinGecko found this pool on Solana. Now we load the token’s other pools too.” |
 | 0:45–1:15 | Point to the three cash amounts and read the current numbers. “Only exit depth changes. Here’s what comes back if liquidity stays put, and here’s what happens if half leaves.” |
 | 1:15–1:45 | Select −50% depth. Apply Size down if offered. If no size fits, show the minimum instead. “The budget includes entry, exit and estimated fees. Even a small position can miss it.” |

@@ -39,7 +39,7 @@ export default function Home() {
         <div className="page-container grid gap-12 py-20 md:grid-cols-2 md:py-28">
           <div>
             <h2 className="editorial text-5xl md:text-7xl">How it works</h2>
-            <p className="type-body-lg mt-4 mb-7 max-w-sm text-muted-foreground">Round-Trip Cost uses CoinGecko’s on-chain pool reserves and recent trades. You can run a check without connecting a wallet.</p>
+            <p className="type-body-lg mt-4 mb-7 max-w-sm text-muted-foreground">Outturn uses CoinGecko’s on-chain pool reserves and recent trades. You can run a check without connecting a wallet.</p>
             <Link className="pill" href="/method">Read the method <ArrowRight size={16}/></Link>
           </div>
           <ol>{steps.map(([title, copy], index) => (

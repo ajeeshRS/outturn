@@ -16,7 +16,7 @@ export function Wordmark() {
         {[0, 1, 2].map(i => <ellipse key={i} cx="18" cy="16" rx={17-i*1.3} ry={8+i*2}
           transform={`rotate(${-36+i*12} 18 16)`} stroke="currentColor" strokeWidth="1.5" />)}
       </svg>
-      <span className="editorial text-[1.6rem] tracking-[-.045em] pt-1">Round-Trip Cost</span>
+      <span className="editorial text-[1.6rem] tracking-[-.045em] pt-1">Outturn</span>
     </Link>
   )
 }

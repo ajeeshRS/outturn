@@ -1,8 +1,10 @@
-# Round-Trip Cost
+# Outturn
+
+*Know your exit before you enter.*
 
 **What happens to a $1,000 trade if half the liquidity disappears before you sell?**
 
-Round-Trip Cost helps traders estimate the cost of entering and exiting thin Solana markets. It shows how much cash could come back at a flat token price and finds the largest whole-dollar position inside a chosen cost budget.
+Outturn’s Round-Trip Cost calculator helps traders estimate the cost of entering and exiting thin Solana markets. It shows how much cash could come back at a flat token price and finds the largest whole-dollar position inside a chosen cost budget.
 
 ## Long Tail Track · December 2026
 
