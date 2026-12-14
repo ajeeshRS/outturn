@@ -42,7 +42,7 @@ export function useTokenSnapshot(address: string) {
       (snapshot) => setResult({ address, snapshot, error: null }),
       (error) => {
         if (ac.signal.aborted) return
-        setResult((prev) => ({ address, snapshot: prev?.snapshot ?? null, error: messageOf(error) }))
+        setResult({ address, snapshot: null, error: messageOf(error) })
       },
     )
     return () => ac.abort()
@@ -57,21 +57,12 @@ export function useTokenSnapshot(address: string) {
     try {
       const snapshot = await fetchSnapshot(target, ac.signal)
       if (current.current !== target) return
-      setResult((prev) => {
-        // A rate-limited trades call shouldn't wipe trades already on screen.
-        const keepTrades =
-          snapshot.tradesError && prev?.address === target && prev.snapshot && prev.snapshot.trades.length > 0
-        return {
-          address: target,
-          snapshot: keepTrades ? { ...snapshot, trades: prev.snapshot!.trades, tradesError: null } : snapshot,
-          error: null,
-        }
-      })
+      setResult({ address: target, snapshot, error: null })
     } catch (error) {
       if (ac.signal.aborted) return
       setResult((prev) => {
         if (prev?.address === target && prev.snapshot && !prev.error) return prev
-        return { address: target, snapshot: prev?.snapshot ?? null, error: messageOf(error) }
+        return { address: target, snapshot: null, error: messageOf(error) }
       })
       toast.error("Refresh failed", { description: messageOf(error) })
     } finally {
