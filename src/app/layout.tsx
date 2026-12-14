@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next"
-import { Geist_Mono, Instrument_Sans } from "next/font/google"
+import { Geist_Mono, Instrument_Sans, Newsreader } from "next/font/google"
 
 import { Providers } from "@/components/providers"
 
 import "./globals.css"
+
+import { SiteFooter, SiteHeader } from "@/components/site/site-header"
+
+const newsreader = Newsreader({ variable: "--font-editorial", subsets: ["latin"], weight: ["400","500"] })
 
 const instrument = Instrument_Sans({
   variable: "--font-instrument",
@@ -19,19 +23,19 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Round-Trip Cost — Solana pre-trade check",
   description:
-    "The full cost of buying and later selling any Solana token at your size: entry impact, projected exit impact and fees in one number, from live pool depth and recent trades.",
+    "Stress-test exits for long-tail Solana tokens. Estimate trading costs and size a position using CoinGecko pool reserves and recent trades.",
 }
 
 export const viewport: Viewport = {
-  themeColor: "#090f05",
+  themeColor: "#0d0e0d",
   colorScheme: "dark",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`dark ${instrument.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`dark ${newsreader.variable} ${instrument.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <Providers>{children}</Providers>
+        <Providers><SiteHeader />{children}<SiteFooter /></Providers>
       </body>
     </html>
   )

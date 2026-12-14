@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  devIndicators: false,
+  async redirects() {
+    return ["token", "size", "budget", "exit"].map(key => ({
+      source: "/",
+      has: [{ type: "query" as const, key }],
+      destination: "/calculator",
+      permanent: false,
+    }))
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

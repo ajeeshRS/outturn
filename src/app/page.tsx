@@ -1,39 +1,55 @@
-import { ArrowLink, Eyebrow } from "@/components/field/primitives"
-import { RoundTripApp } from "@/components/round-trip/round-trip-app"
-import { MethodSection } from "@/components/site/method-section"
-import { SiteHeader, Wordmark } from "@/components/site/site-header"
+import { ArrowRight, ArrowDown } from "lucide-react"
+import Link from "next/link"
+import { Orbit } from "@/components/site/orbit"
+import { PoolList } from "@/components/site/pool-list"
+
+const steps = [
+  ["Choose a market", "Paste a Solana mint or explore recently indexed pools. Check the mint and reserves before comparing trades."],
+  ["Test your exit", "Hold the token price flat and see how much cash comes back if pool depth stays the same, falls by a quarter or halves."],
+  ["Set a cost limit", "Choose a budget for fees and price impact. Find the largest whole-dollar position that fits, or see when no size does."],
+]
 
 export default function Home() {
   return (
-    <>
-      <SiteHeader />
-      <main className="flex-1">
-        <section className="page-container flex flex-col gap-10 pt-12 pb-16 md:gap-14 md:pt-20 md:pb-24">
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
-            <div className="flex flex-col gap-5">
-              <Eyebrow bracket>Solana · Pre-trade check</Eyebrow>
-              <h1 className="type-display-1 max-w-3xl text-balance">Know the round trip before you enter.</h1>
-            </div>
-            <p className="type-body-lg max-w-md text-muted-foreground lg:justify-self-end lg:pb-3">
-              Entry impact, projected exit impact and every fee as one number at your size, priced from live pool
-              depth and checked against recent fills.
-            </p>
-          </div>
-          <RoundTripApp />
-        </section>
-        <MethodSection />
-      </main>
-      <footer className="border-t border-border">
-        <div className="page-container flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
-          <Wordmark />
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
-            <span className="type-body-sm text-muted-foreground">Estimates only. Not financial advice.</span>
-            <ArrowLink href="https://www.coingecko.com/en/api" external>
-              CoinGecko API
-            </ArrowLink>
+    <main>
+      <section className="page-container home-hero">
+        <div className="hero-copy">
+          <p className="micro-link flex items-center gap-2 text-muted-foreground">
+            <span className="size-2 rounded-full bg-primary" /> Solana liquidity calculator
+          </p>
+          <h1 className="editorial">Know your exit<br />before you enter.</h1>
+          <p className="hero-summary">Estimate the cost of buying and selling a Solana token. See what you’d get back if half the liquidity disappeared.</p>
+          <div className="flex flex-wrap gap-3">
+            <Link className="pill" href="/calculator">Open calculator <ArrowRight size={17}/></Link>
+            <a className="pill outline-pill" href="#how">How it works <ArrowDown size={16}/></a>
           </div>
         </div>
-      </footer>
-    </>
+        <div className="hero-art"><Orbit /></div>
+      </section>
+      <section className="border-y border-border">
+        <div className="page-container">
+          <div className="flex items-center justify-between gap-4 py-5">
+            <h2 className="micro-link">New Solana pools</h2>
+            <Link href="/pools" className="micro-link flex items-center gap-2 text-muted-foreground hover:text-foreground">Explore pools <ArrowRight size={15}/></Link>
+          </div>
+          <PoolList preview />
+        </div>
+      </section>
+      <section className="surface-light" id="how">
+        <div className="page-container grid gap-12 py-20 md:grid-cols-2 md:py-28">
+          <div>
+            <h2 className="editorial text-5xl md:text-7xl">How it works</h2>
+            <p className="type-body-lg mt-4 mb-7 max-w-sm text-muted-foreground">Round-Trip Cost uses CoinGecko’s on-chain pool reserves and recent trades. You can run a check without connecting a wallet.</p>
+            <Link className="pill" href="/method">Read the method <ArrowRight size={16}/></Link>
+          </div>
+          <ol>{steps.map(([title, copy], index) => (
+            <li key={title} className="flex gap-6 border-t border-border-strong py-6">
+              <span className="micro-link pt-2">0{index+1}</span>
+              <div><h3 className="editorial text-3xl">{title}</h3><p className="type-body mt-2 text-muted-foreground">{copy}</p></div>
+            </li>
+          ))}</ol>
+        </div>
+      </section>
+    </main>
   )
 }

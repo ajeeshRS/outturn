@@ -7,7 +7,7 @@ const STEPS: Array<{ n: string; icon: LucideIcon; title: string; body: string; f
     n: "01",
     icon: Droplets,
     title: "Depth",
-    body: "Every SOL or stablecoin pool for the token, read from CoinGecko. Each is treated as a constant-product curve holding half its TVL on the quote side; routed depth adds up the way an aggregator splits a trade.",
+    body: "We use the first page of CoinGecko pools paired with SOL, selected staking tokens or stablecoins, with at least $500 in reserves. We approximate quote depth as half of reserves and sum it across routed pools.",
     formula: "y = Σ TVLᵢ ÷ 2",
   },
   {
@@ -21,7 +21,7 @@ const STEPS: Array<{ n: string; icon: LucideIcon; title: string; body: string; f
     n: "03",
     icon: LogOut,
     title: "Exit",
-    body: "By the time you sell, arbitrage has reset the pool, so you pay impact again, against the depth that is left. The exit outlook scales today's depth from on-chain risk signals.",
+    body: "We assume arbitrage resets the pool before you sell, so you pay impact again, against the depth that is left. Auto uses a rule of thumb. Zero flags keeps current depth, one or two reduce it by 25%, and three or more halve it.",
     formula: "y′ = y × exit factor",
   },
   {
@@ -29,7 +29,7 @@ const STEPS: Array<{ n: string; icon: LucideIcon; title: string; body: string; f
     icon: Receipt,
     title: "Fees & break-even",
     body: "Swap fees both ways, platform fees both ways, two priority fees. Break-even is the price rise that turns your proceeds back into your original stake.",
-    formula: "m = (s + 2n) ÷ proceeds − 1",
+    formula: "m = (s + 2n) ÷ proceeds before network fees − 1",
   },
 ]
 
@@ -47,11 +47,10 @@ export function MethodSection() {
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end">
           <div className="flex flex-col gap-4">
             <Eyebrow bracket>Method</Eyebrow>
-            <h2 className="type-display-2 max-w-xl text-balance">How the number is built</h2>
+            <h1 className="editorial max-w-xl text-5xl text-balance md:text-7xl">How we estimate costs</h1>
           </div>
           <p className="type-body-lg max-w-lg text-muted-foreground md:justify-self-end">
-            Four steps, all from public on-chain data. Nothing is fitted after the fact; the real-fills check exists to
-            tell you when the model and the market disagree.
+            We compare the estimate with recent trades when enough fills are available. You can use those fills to adjust the assumed fee.
           </p>
         </div>
 
@@ -65,7 +64,7 @@ export function MethodSection() {
                 <span className="type-eyebrow text-subtle-foreground">{step.n}</span>
                 {i < STEPS.length - 1 ? <DashedRule className="hidden flex-1 xl:block" /> : null}
               </div>
-              <h3 className="type-heading-2">{step.title}</h3>
+              <h2 className="type-heading-2">{step.title}</h2>
               <p className="type-body text-muted-foreground">{step.body}</p>
               <code className="type-data mt-auto self-start rounded-sm bg-sage-200/70 px-2 py-1.5 text-ink">
                 {step.formula}
