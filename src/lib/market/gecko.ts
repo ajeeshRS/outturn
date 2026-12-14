@@ -269,6 +269,8 @@ export async function getTokenSnapshot(tokenAddress: string): Promise<TokenSnaps
     .filter((p) => p.reserveUsd > 0)
     .sort((x, y) => y.reserveUsd - x.reserveUsd)
 
+  if (!pools.length) throw new MarketDataError("No positive pool reserves available for this mint.", 404)
+
   const primary = pools.find((p) => p.eligible) ?? pools[0] ?? null
 
   // Price and valuation come from the deepest pool where the token is the base asset.
@@ -392,4 +394,26 @@ export async function searchTokens(query: string): Promise<SearchResult[]> {
   return [...byToken.values()]
     .sort((a, b) => Number(b.listed) - Number(a.listed) || b.reserveUsd - a.reserveUsd)
     .slice(0, 8)
+}
+
+// Surface examples by pool reserve, without claiming the entire token is thin.
+export async function thinPools() {
+  const res = await getJson<{ data: ApiPool[]; included?: ApiToken[] }>(
+    "/networks/solana/new_pools?include=base_token,quote_token",
+    "live",
+  )
+  const tokens = new Map(res.included?.map(({ attributes: a }) => [a.address, a]))
+  const seen = new Set<string>()
+  return res.data.flatMap((pool) => {
+    const base = addr(pool.relationships.base_token)
+    const quote = addr(pool.relationships.quote_token)
+    const address = base in MAJOR_QUOTES ? quote : base
+    const counter = address === base ? quote : base
+    const reserve = num(pool.attributes.reserve_in_usd)
+    const token = tokens.get(address)
+    if (!token || !isMintAddress(address) || address in MAJOR_QUOTES || !(counter in MAJOR_QUOTES)
+      || reserve < MIN_ELIGIBLE_RESERVE_USD || reserve > 100_000 || seen.has(address)) return []
+    seen.add(address)
+    return [{ address, symbol: token.symbol, counter: MAJOR_QUOTES[counter], imageUrl: token.image_url === "missing.png" ? null : token.image_url, reserve }]
+  })
 }

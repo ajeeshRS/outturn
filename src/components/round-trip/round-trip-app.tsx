@@ -29,6 +29,7 @@ import { CostCurve } from "./cost-curve"
 import { ExitOutlookCard, ModelCheckCard, TapeCard } from "./evidence"
 import { BudgetPicker, FitToBudget } from "./fit-to-budget"
 import { PoolsTable } from "./pools-table"
+import { ThinPools } from "./thin-pools"
 import { SizeInput } from "./size-input"
 import { TokenPicker } from "./token-picker"
 import { useTokenSnapshot } from "./use-token-snapshot"
@@ -179,6 +180,7 @@ export function RoundTripApp() {
                 </button>
               ))}
             </div>
+            <ThinPools onSelect={setAddress} />
           </div>
 
           <SizeInput
