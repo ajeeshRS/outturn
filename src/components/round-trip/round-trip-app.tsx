@@ -21,7 +21,7 @@ import {
   suggestedExitPreset,
   tradeStats,
 } from "@/lib/model/evidence"
-import { deriveParams, maxSizeUnder, roundTrip } from "@/lib/model/roundtrip"
+import { deriveParams, maxSizeUnder, positionUsd, roundTrip } from "@/lib/model/roundtrip"
 
 import { Assumptions, type AssumptionState } from "./assumptions"
 import { CostBreakdownView, CostHero } from "./cost-summary"
@@ -70,7 +70,7 @@ export function RoundTripApp() {
     const budget = Number(params.get("budget"))
     /* eslint-disable react-hooks/set-state-in-effect -- one-time hydration from the URL */
     if (token) setAddress(token)
-    if (Number.isFinite(size) && size > 0) setSizeUsd(size)
+    if (Number.isFinite(size) && size > 0) setSizeUsd(positionUsd(size))
     if (Number.isFinite(budget) && budget > 0 && budget <= 50) setTargetPct(budget / 100)
     /* eslint-enable react-hooks/set-state-in-effect */
     hydrated.current = true
@@ -257,7 +257,7 @@ export function RoundTripApp() {
                     fitUsd={limit.maxSizeUsd}
                     minPct={limit.minPct}
                     scrubbing={scrubbing}
-                    onPickSize={(s) => setSizeUsd(Math.max(10, s))}
+                    onPickSize={(s) => setSizeUsd(positionUsd(s))}
                   />
                 </Panel>
               </motion.div>

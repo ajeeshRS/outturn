@@ -167,43 +167,35 @@ export interface SizeLimit {
   minAtUsd: number
 }
 
-const GRID_MIN = 1
-const GRID_MAX = 1e10
-const GRID_STEPS = 480
+export const MAX_POSITION = 100_000_000
 
-/** Largest size with round-trip cost ≤ `targetPct` (fractions). */
+export function positionUsd(value: number) {
+  return clamp(Math.round(value), 1, MAX_POSITION)
+}
+
+/** Search whole dollars so applying or sharing a fit never rounds it over budget. */
 export function maxSizeUnder(targetPct: number, p: MarketParams): SizeLimit {
-  const f = (s: number) => roundTrip(s, p).totalPct
-  const ratio = (GRID_MAX / GRID_MIN) ** (1 / GRID_STEPS)
+  const cost = (size: number) => roundTrip(size, p).totalPct
+  // Fixed fees shrink as a fraction of size while curve impact grows.
+  // Find the trough first, then search the increasing side for the last fit.
+  let lo = 1
+  let hi = MAX_POSITION
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2)
+    if (cost(mid) <= cost(mid + 1)) hi = mid
+    else lo = mid + 1
+  }
+  const minAtUsd = lo
+  const minPct = cost(lo)
+  if (minPct > targetPct) return { maxSizeUsd: null, minPct, minAtUsd }
 
-  let minPct = Number.POSITIVE_INFINITY
-  let minAt = GRID_MIN
-  let minIndex = 0
-  for (let i = 0, s = GRID_MIN; i <= GRID_STEPS; i++, s *= ratio) {
-    const v = f(s)
-    if (v < minPct) {
-      minPct = v
-      minAt = s
-      minIndex = i
-    }
+  hi = MAX_POSITION
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2)
+    if (cost(mid) <= targetPct) lo = mid
+    else hi = mid - 1
   }
-  if (minPct > targetPct) return { maxSizeUsd: null, minPct, minAtUsd: minAt }
-
-  // Walk up the increasing branch to bracket the crossing, then bisect.
-  let lo = GRID_MIN * ratio ** minIndex
-  let hi = lo
-  for (let i = minIndex; i <= GRID_STEPS; i++) {
-    hi = GRID_MIN * ratio ** i
-    if (f(hi) > targetPct) break
-    lo = hi
-  }
-  if (f(hi) <= targetPct) return { maxSizeUsd: hi, minPct, minAtUsd: minAt }
-  for (let i = 0; i < 60; i++) {
-    const mid = Math.sqrt(lo * hi)
-    if (f(mid) <= targetPct) lo = mid
-    else hi = mid
-  }
-  return { maxSizeUsd: lo, minPct, minAtUsd: minAt }
+  return { maxSizeUsd: lo, minPct, minAtUsd }
 }
 
 export interface CurvePoint {

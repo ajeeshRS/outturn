@@ -8,7 +8,7 @@ import { useId, useState } from "react"
 import { Eyebrow } from "@/components/field/primitives"
 import { Button } from "@/components/ui/button"
 import { formatPct, formatUsd } from "@/lib/format"
-import { niceFloor, type SizeLimit } from "@/lib/model/roundtrip"
+import type { SizeLimit } from "@/lib/model/roundtrip"
 
 export const TARGETS = [0.005, 0.01, 0.02, 0.03, 0.05]
 
@@ -86,7 +86,7 @@ export function FitToBudget({
   limit: SizeLimit
   onApply: (size: number) => void
 }) {
-  const fit = limit.maxSizeUsd !== null ? niceFloor(limit.maxSizeUsd) : null
+  const fit = limit.maxSizeUsd
   const over = fit !== null && sizeUsd > fit
   const budget = formatPct(targetPct, targetPct < 0.01 ? 2 : 1)
 
@@ -97,7 +97,7 @@ export function FitToBudget({
           Fit to budget
         </Eyebrow>
         <p className="type-body text-muted-foreground">
-          No size gets under {budget}. Fees alone cost at least{" "}
+          No whole-dollar size fits {budget}. The lowest estimated cost is{" "}
           <span className="text-foreground">{formatPct(limit.minPct)}</span>, cheapest around{" "}
           <span className="text-foreground">{formatUsd(limit.minAtUsd, "compact")}</span>. Raise the budget or cut
           platform fees.
@@ -111,7 +111,7 @@ export function FitToBudget({
       <Eyebrow bracket>Fit to budget</Eyebrow>
       <div className="flex flex-col gap-1">
         <span className="type-body-sm text-muted-foreground">
-          {over ? `Largest size that stays under ${budget}` : `You have headroom up to`}
+          {over ? `Largest size that stays under ${budget}` : `Largest size within budget`}
         </span>
         <NumberFlow
           value={fit}

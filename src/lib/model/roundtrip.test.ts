@@ -171,3 +171,21 @@ describe("evidence", () => {
     expect(implied).toBeCloseTo(5, 0)
   })
 })
+
+describe("thin pools", () => {
+  const p = { ...base, depthUsd: 950, exitDepthUsd: 475, lpFeeRate: 0.01, networkFeeUsd: 0.03 }
+
+  it("returns the largest whole-dollar fit even below $10", () => {
+    const { maxSizeUsd } = maxSizeUnder(0.05, p)
+    expect(maxSizeUsd).toBe(7)
+    expect(roundTrip(7, p).totalPct).toBeLessThanOrEqual(0.05)
+    expect(roundTrip(8, p).totalPct).toBeGreaterThan(0.05)
+  })
+
+  it("reducing exit depth lowers proceeds and the size limit without changing entry", () => {
+    const same = { ...p, exitDepthUsd: p.depthUsd }
+    expect(roundTrip(100, p).entryImpactUsd).toBe(roundTrip(100, same).entryImpactUsd)
+    expect(roundTrip(100, p).proceedsUsd).toBeLessThan(roundTrip(100, same).proceedsUsd)
+    expect(maxSizeUnder(0.05, p).maxSizeUsd!).toBeLessThan(maxSizeUnder(0.05, same).maxSizeUsd!)
+  })
+})

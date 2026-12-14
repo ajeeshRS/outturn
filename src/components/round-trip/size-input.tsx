@@ -5,9 +5,10 @@ import { useId, useState } from "react"
 
 import { Eyebrow } from "@/components/field/primitives"
 import { Slider } from "@/components/ui/slider"
+import { positionUsd } from "@/lib/model/roundtrip"
 import { parseUsdInput } from "@/lib/format"
 
-export const SIZE_MIN = 10
+export const SIZE_MIN = 1
 export const SIZE_MAX = 5_000_000
 const LOG_MIN = Math.log10(SIZE_MIN)
 const LOG_MAX = Math.log10(SIZE_MAX)
@@ -25,7 +26,7 @@ const grouped = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 })
 function snap(value: number): number {
   const magnitude = 10 ** Math.floor(Math.log10(value))
   const step = magnitude / (value / magnitude < 2 ? 20 : 10)
-  return Math.max(SIZE_MIN, Math.round(value / step) * step)
+  return Math.max(SIZE_MIN, positionUsd(Math.round(value / step) * step))
 }
 
 export function SizeInput({
@@ -51,7 +52,7 @@ export function SizeInput({
 
   const commitDraft = (raw: string) => {
     const parsed = parseUsdInput(raw)
-    if (parsed !== null && parsed > 0) onChange(Math.min(parsed, 100_000_000))
+    if (parsed !== null && parsed > 0) onChange(positionUsd(parsed))
   }
 
   const tokens = tokenPriceUsd ? value / tokenPriceUsd : null

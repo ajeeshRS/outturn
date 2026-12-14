@@ -13,7 +13,7 @@ import { SIZE_MAX, SIZE_MIN } from "./size-input"
 const HEIGHT = 236
 const M = { top: 14, right: 14, bottom: 28, left: 44 }
 const Y_STEPS = [0.004, 0.008, 0.01, 0.02, 0.04, 0.08, 0.1, 0.2, 0.4, 0.8, 1]
-const X_TICKS = [10, 100, 1_000, 10_000, 100_000, 1_000_000]
+const X_TICKS = [1, 10, 100, 1_000, 10_000, 100_000, 1_000_000]
 const morph = { duration: 0.45, ease: [0.77, 0, 0.175, 1] as const }
 
 export function CostCurve({
@@ -157,7 +157,7 @@ export function CostCurve({
             >
               <circle r={4} fill="var(--color-sun)" stroke="var(--card)" strokeWidth={2} />
               <text y={16} textAnchor="middle" className="fill-caution font-mono text-[10px]">
-                {formatUsd(niceFloor(fitUsd!), "compact")}
+                {formatUsd(fitUsd!, "compact")}
               </text>
             </g>
           ) : null}
