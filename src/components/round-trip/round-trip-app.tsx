@@ -30,6 +30,7 @@ import { ExitOutlookCard, ModelCheckCard, TapeCard } from "./evidence"
 import { BudgetPicker, FitToBudget } from "./fit-to-budget"
 import { PoolsTable } from "./pools-table"
 import { ThinPools } from "./thin-pools"
+import { ExitTest } from "./exit-test"
 import { SizeInput } from "./size-input"
 import { TokenPicker } from "./token-picker"
 import { useTokenSnapshot } from "./use-token-snapshot"
@@ -70,6 +71,8 @@ export function RoundTripApp() {
     const size = Number(params.get("size"))
     const budget = Number(params.get("budget"))
     /* eslint-disable react-hooks/set-state-in-effect -- one-time hydration from the URL */
+    const exit = EXIT_PRESETS.find((p) => p.id === params.get("exit"))
+    if (exit) setAssumptions((a) => ({ ...a, exitPreset: exit.id }))
     if (token) setAddress(token)
     if (Number.isFinite(size) && size > 0) setSizeUsd(positionUsd(size))
     if (Number.isFinite(budget) && budget > 0 && budget <= 50) setTargetPct(budget / 100)
@@ -82,13 +85,14 @@ export function RoundTripApp() {
     const id = window.setTimeout(() => {
       const params = new URLSearchParams({
         token: address,
+        exit: assumptions.exitPreset,
         size: String(Math.round(sizeUsd)),
         budget: String(+(targetPct * 100).toFixed(3)),
       })
       window.history.replaceState(null, "", `?${params}`)
     }, 300)
     return () => window.clearTimeout(id)
-  }, [address, sizeUsd, targetPct])
+  }, [address, sizeUsd, targetPct, assumptions.exitPreset])
 
   const { status, snapshot, error, refreshing, refresh } = useTokenSnapshot(address)
   const switching = status === "loading" && snapshot !== null && snapshot.token.address !== address
@@ -235,6 +239,19 @@ export function RoundTripApp() {
                   />
                 </Panel>
               </motion.div>
+
+              <ExitTest
+                params={derived.params}
+                size={sizeUsd}
+                budget={targetPct}
+                selected={assumptions.exitPreset}
+                onSelect={(exitPreset) => setAssumptions((a) => ({ ...a, exitPreset }))}
+                warning={derived.eligibleCount === 0
+                  ? "No eligible major pair. This estimate uses the deepest available pool only."
+                  : derived.primary?.isBondingCurve
+                    ? "Launchpad pool. Virtual reserves and migration can make actual exits differ sharply from this estimate."
+                    : null}
+              />
 
               <motion.div
                 variants={enter}
