@@ -1,6 +1,6 @@
 "use client"
 
-import { CircleAlert, RotateCw } from "lucide-react"
+import { ArrowDown, CircleAlert, RotateCw } from "lucide-react"
 import { motion } from "motion/react"
 import { cn } from "cn"
 import { useEffect, useMemo, useRef, useState } from "react"
@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { Eyebrow, LiveDot, Panel } from "@/components/field/primitives"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
+import { formatPct, formatUsd } from "@/lib/format"
 import { DEFAULT_TOKEN, POPULAR_TOKENS } from "@/lib/market/popular"
 import {
   compareModel,
@@ -155,7 +156,18 @@ export function RoundTripApp() {
     : ""
 
   return (
-    <div className="flex flex-col gap-10 md:gap-14">
+    <div className="flex flex-col gap-3">
+      {status === "ready" && breakdown && snapshot && (
+        <a href="#results" className="sticky top-0 z-10 flex items-center justify-between gap-3 border-y border-border bg-background py-4 lg:hidden">
+          <span className="type-body-sm min-w-0 truncate">{snapshot.token.symbol} round-trip cost</span>
+          <span className="type-data flex shrink-0 items-center gap-2">
+            <span className={breakdown.totalPct > targetPct ? "text-caution" : "text-primary"}>
+              {formatPct(breakdown.totalPct)}
+            </span>
+            {formatUsd(breakdown.totalUsd)} <ArrowDown size={15} />
+          </span>
+        </a>
+      )}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)] lg:gap-8">
         {/* ---------------- Inputs ---------------- */}
         <Panel className="flex min-w-0 flex-col gap-6 self-start p-5">
@@ -217,9 +229,10 @@ export function RoundTripApp() {
 
         {/* ---------------- Results ---------------- */}
         <div
+          id="results"
           aria-busy={status === "loading"}
           className={cn(
-            "flex min-w-0 flex-col gap-6 transition-opacity duration-(--duration-base) ease-(--ease-out)",
+            "flex min-w-0 scroll-mt-16 flex-col gap-6 transition-opacity duration-(--duration-base) ease-(--ease-out)",
             switching && "opacity-55",
           )}
         >
