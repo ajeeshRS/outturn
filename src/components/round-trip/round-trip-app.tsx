@@ -5,6 +5,7 @@ import { motion } from "motion/react"
 import { cn } from "cn"
 import { useEffect, useMemo, useRef, useState } from "react"
 
+import { DataCredit } from "@/components/site/data-credit"
 import { Eyebrow, LiveDot, Panel } from "@/components/field/primitives"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -358,15 +359,17 @@ function DataStatus({
     return () => window.clearInterval(id)
   }, [])
   const age = fetchedAt ? Math.max(0, Math.round(((now ?? fetchedAt) - fetchedAt) / 1000)) : null
-  const label =
-    source === "coingecko-pro" ? "CoinGecko Pro" : source === "coingecko-demo" ? "CoinGecko API" : "CoinGecko on-chain"
+  const tier = source === "coingecko-pro" ? "Pro · " : source === "coingecko-demo" ? "Demo · " : ""
 
   return (
-    <div className="flex items-center gap-3 border-t border-border pt-4">
-      <LiveDot />
-      <span className="type-data min-w-0 flex-1 text-[0.75rem] text-muted-foreground">
-        {label} · {age === null ? "loading" : age < 5 ? "just now" : `${age}s ago`} · refreshes every 30s
-      </span>
+    <div className="flex items-center gap-2 border-t border-border pt-4">
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+        {source && <DataCredit terminal={source === "geckoterminal"} />}
+        <span className="type-data flex items-center gap-2 text-xs text-muted-foreground">
+          {source && <LiveDot />}
+          {tier}{age === null ? "No snapshot yet" : age < 5 ? "Just now" : `${age}s ago`} · refreshes every 30s
+        </span>
+      </div>
       <Button
         variant="ghost"
         size="icon-sm"

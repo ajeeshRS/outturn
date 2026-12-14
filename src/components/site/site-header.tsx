@@ -5,6 +5,8 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 
+import { DataCredit } from "./data-credit"
+
 const links = [["/", "Overview"], ["/calculator", "Calculator"], ["/pools", "Pools"], ["/method", "Method"]]
 
 export function Wordmark() {
@@ -62,7 +64,7 @@ export function SiteFooter() {
     <div className="page-container flex flex-wrap items-center justify-between gap-6 py-10">
       <Wordmark />
       <span className="type-body-sm text-muted-foreground">Estimates only. No wallet required. No trades executed.</span>
-      <a className="micro-link" href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">CoinGecko API ↗</a>
+      <DataCredit />
     </div>
   </footer>
 }
